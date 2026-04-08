@@ -25,10 +25,21 @@ export default function Login() {
         event.preventDefault();
         try {
             axios.post("https://localhost:7050/login", loginData)
-                .then(res => console.log(res.data))
-                .catch(err => console.log(err))
-            navigate("/bookingpages")
-            LoginState?.setIsLogin(true);
+                .then(res => {
+                    if(res.status==200)
+                    {
+                        console.log(res.data)
+                        navigate("/dashboard")
+                        LoginState?.setIsLogin(true);
+                    }
+                })
+                .catch(err => {
+                    if(err.response)
+                    {
+                         console.log('Backend Error Data:', err.response.data);
+                        console.log('Status Code:', err.response.status);
+                    }
+                })
         }
         catch (error) {
             console.log(error)

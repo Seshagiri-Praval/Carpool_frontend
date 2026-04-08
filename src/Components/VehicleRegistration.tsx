@@ -33,12 +33,22 @@ export function VehicleRegistration() {
     function handleFormSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
         console.log(vehicleDetails);
-        try{
-        axios.post("https://localhost:7050/registervehicle", vehicleDetails)
-            .then(res => console.log(res))
-            .catch(error => console.log(error))
+        try {
+            axios.post("https://localhost:7050/registervehicle", vehicleDetails)
+                .then(res => {
+                    console.log(res)
+                    if (res.data) {
+                        console.log(res.data, res.status, res.statusText);
+                    }
+                })
+                .catch(error =>
+                    { 
+                        if(error.response){
+                            console.log(error.response.data,error.response.status,error.response.statusText)
+                        }
+        })
         }
-        catch(error){
+        catch (error) {
             console.log(error)
         }
     }

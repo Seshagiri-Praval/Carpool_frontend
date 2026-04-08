@@ -8,6 +8,8 @@ import Modals from './Components/Modals'
 import { createContext, useState } from 'react'
 import { VehicleRegistration } from './Components/VehicleRegistration'
 import RideBooking from './Components/RideBooking'
+import Dashboard from './Components/Dashboard'
+import { AvailableRides } from './Components/AvailableRides'
 
 function App() {
 
@@ -36,6 +38,8 @@ function App() {
               <RideBooking/>
             </Modals>
           }/>
+          <Route path='/dashboard' element={<Dashboard/>}/>
+          <Route path='/ridesdetails' element={<AvailableRides/>}/>
           <Route path='*' element={<Error />} />
         </Routes>
       </BrowserRouter>
