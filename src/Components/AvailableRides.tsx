@@ -1,15 +1,18 @@
 import { useLocation } from "react-router-dom"
-import { type IVehicleDetails } from "../Types/CarPool";
+import { type IVehicleDetails } from "../types/CarPool";
 import RideBookingCard from "./RideBookingCard";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 
 
 export function AvailableRides() {
     const [showCard, setShowCard] = useState<boolean>(false);
-    const [selectedRide, setSelectedRide] = useState()
+    const [selectedRide, setSelectedRide] = useState<any>(null)
     const data = useLocation();
     const AllRides = data.state
+    // const[availableSeats,setAvailableSeats]=useState<number>(AllRides.availableSeats)
+    console.log(AllRides)
+    // console.log(availableSeats)
     function handleBooking(ride: any) {
         console.log(ride)
         setSelectedRide(ride);
@@ -26,8 +29,8 @@ export function AvailableRides() {
                 <td>{ride.MOBILE_NUMBER}</td>
                 <td>{ride.NAME}</td>
                 <td>{ride.NUMBER}</td>
-                <td>{ride.SEATSFILLED}</td>
-                <td><button onClick={() => handleBooking(ride)} className="btn btn-sm btn-primary m-0" style={{ cursor: ride.SEATSFILLED == 4 ? "none" : "" }}>Book Now</button></td>
+                {/* <td>{ride.SEATSFILLED}</td> */}
+                <td><button onClick={() => handleBooking(ride)} className="btn btn-sm btn-primary m-0" style={{ pointerEvents:ride.SEATSFILLED==0?"none":"auto"}}>{ride.SEATSFILLED==0?"No More":"Book Now"}</button></td>
             </tr>
         ))
         return res;
@@ -43,17 +46,15 @@ export function AvailableRides() {
                         <th scope="col">Mobile Number</th>
                         <th scope="col">Vehicle Number</th>
                         <th scope="col">Vehicle Name</th>
-                        <th scope="col">Availble Seats</th>
+                        {/* <th scope="col">Availble Seats</th> */}
                         <th scope="col">Status</th>
                     </tr>
                 </thead>
                 <tbody>
-
                     {renderTableData(AllRides)}
-
                 </tbody>
             </table>
-            {showCard && <RideBookingCard setShowCard={setShowCard} selectedRide={selectedRide} />}
+            {(showCard && selectedRide!=null) && <RideBookingCard setShowCard={setShowCard} selectedRide={selectedRide} setSelectedRide={setSelectedRide} />}
         </div>
     )
 }

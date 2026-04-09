@@ -1,12 +1,12 @@
 import { useState } from "react"
-import { type IModalsProps } from "../Types/CarPool"
+import { type IModalsProps } from "../types/CarPool"
 import { useNavigate } from "react-router-dom";
 export default function Modals({ children }: IModalsProps) {
     const [show, setShow] = useState<boolean>(true);
     const navigate=useNavigate();
     function CloseModal(event: React.MouseEvent<HTMLButtonElement>) {
         setShow(false);
-        navigate("/")
+        navigate(-1)
     }
     return (
         <div className="modal-container">

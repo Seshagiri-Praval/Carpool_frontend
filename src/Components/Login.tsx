@@ -1,8 +1,9 @@
 import { useContext, useState } from "react"
-import { type ILoginType } from "../Types/CarPool";
+import { type ILoginType } from "../types/CarPool";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { LoginContext } from "./Home";
+import { toast, ToastContainer } from "react-toastify";
 export default function Login() {
     const [loginData, setLoginData] = useState<ILoginType>(initalData);
     const navigate = useNavigate();
@@ -29,13 +30,18 @@ export default function Login() {
                     if(res.status==200)
                     {
                         console.log(res.data)
-                        navigate("/dashboard")
+                        toast.success("Loggined successfully",{autoClose:1000,position:"top-right"});
+                        setTimeout(() => {
+                             navigate("/dashboard")
+                        }, 2000);
+                       
                         LoginState?.setIsLogin(true);
                     }
                 })
                 .catch(err => {
                     if(err.response)
                     {
+                        toast.error("Details Incorrect",{autoClose:2500,position:"top-right"});
                          console.log('Backend Error Data:', err.response.data);
                         console.log('Status Code:', err.response.status);
                     }
@@ -59,8 +65,9 @@ export default function Login() {
                     <label htmlFor="password">Enter Your Password</label>
                     <input type="password" className="form-control" id="password" placeholder="Enter password" name="password" value={loginData.password} onChange={(event) => handleInputChange(event)} />
                 </div>
-                <button type="submit" className="btn btn-primary">Submit</button>
+                <button type="submit" className="btn btn-primary">Login</button>
             </form>
+            <ToastContainer/>
         </div>
     )
 }

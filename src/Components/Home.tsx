@@ -1,6 +1,6 @@
 import Navbar from "./Navbar"
 import { createContext, useState } from "react";
-import { type ILoginContext } from "../Types/CarPool";
+import { type ILoginContext } from "../types/CarPool";
 import '../Styles/Home.css'
 import { NavLink } from "react-router-dom";
 

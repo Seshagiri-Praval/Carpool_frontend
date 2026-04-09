@@ -1,7 +1,7 @@
 import React, { useState } from "react"
-import type { IVehicleDetails } from "../Types/CarPool"
+import type { IVehicleDetails } from "../types/CarPool"
 import axios from "axios"
-import { JWTSetUP } from "../Utilities/interceptors"
+import { JWTSetUP } from "../utilities/interceptors"
 import type { data } from "react-router-dom"
 function initData() {
     return {

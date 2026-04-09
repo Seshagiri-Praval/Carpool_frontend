@@ -1,22 +1,45 @@
-import React from "react";
 import "../Styles/Dashboard.css";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import { CgProfile } from "react-icons/cg";
+import { FaUserCircle } from "react-icons/fa";
+import { NavLink } from "react-router-dom";
+export default function Dashboard() {
+  const navigate = useNavigate();
 
- function Dashboard() {
-  const navigate=useNavigate();
-
-  function handleBooking(){
+  function handleBooking() {
     navigate("/ride")
   }
-  function handleRegister(){
-     navigate("/registervehicle")
+  function handleRegister() {
+    navigate("/registervehicle")
+  }
+  function handleHistory() {
+    try{
+      axios.get("https://localhost:7050/getrides/sesh@gmail.com")
+      .then(res=>{
+        if(res.data){
+          console.log(res.data,res.status,res.statusText);
+          navigate("/myrides",{state:res.data});
+        }
+      })
+    }
+    catch(error){
+      console.log(error)
+    }
   }
 
+  function handleLogout(){
+    navigate("/logout")
+  }
   return (
     <div className="dashboard">
       <nav className="dash-nav">
         <h1>RideShare</h1>
-        <button className="logout-btn">Logout</button>
+        <div className="d-flex gap-3 align-items-center">
+          {/* <FaUserCircle size={30} color="white" className="mt-3" title="Profile" onClick={}/> */}
+          <NavLink to="/profile" className="mt-3 profile-link">Profile</NavLink>
+        <button className="btn  btn-danger " onClick={handleLogout}>Logout</button>
+        </div>
       </nav>
       <div className="welcome">
         <h2>Welcome Back USER</h2>
@@ -33,9 +56,12 @@ import { useNavigate } from "react-router-dom";
           <p>Add your vehicle and start earning by sharing rides.</p>
           <button className="btn secondary" onClick={handleRegister}>Register</button>
         </div>
+        <div className="ride-history-container">
+          <h3>Get Your Rides</h3>
+          <p>Explore your Past rides and know favourite place.</p>
+          <button className="btn primary" onClick={handleHistory}>Get My Rides</button>
+        </div>
       </div>
     </div>
   );
 }
-
-export default Dashboard;

@@ -1,8 +1,9 @@
 import React, { useState } from "react"
-import { type IUserDetails } from "../Types/CarPool"
+import { type IUserDetails } from "../types/CarPool"
 import axios from "axios"
-import { FormFieldValidation } from "../Utilities/FormValidations"
+import { FormFieldValidation } from "../utilities/FormValidations"
 import { useNavigate } from "react-router-dom"
+import { toast, ToastContainer } from "react-toastify"
 
 
 function requiredSymbol() {
@@ -35,11 +36,24 @@ export function Signup() {
     function handleFormSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
         console.log(event.target, userDetails);
-
         try {
-           axios.post("https://localhost:7050/register",userDetails).then(res=>console.log(res.data))
+           axios.post("https://localhost:7050/register",userDetails)
+           .then(res=>{
+                if(res.data && res.status==200){
+                    console.log(res.data)
+                    toast.success("Registration Done Successfully. Please Login",{autoClose:1500,position:"top-right"})
+                    setTimeout(()=>{navigate("/login")},2000)
+                }
+           })
+           .catch(error=>{
+            if(error.response){
+                console.log(error.response,error.status,error.statusText);
+                toast.error("Internal server error. try after some time",{autoClose:1000,position:"top-right"})
+                setTimeout(()=>{navigate("/")},1500)
+            }
+           })
            setUserDetails(intialData);
-           navigate("/login")
+           
         }
         catch (error) {
             console.log(error);
@@ -76,8 +90,9 @@ export function Signup() {
                     <label htmlFor="address">Address{requiredSymbol()}</label>
                     <input type="text" className="form-control address" id="address" name="address" onChange={(event) => handleInputChange(event)} value={userDetails.address} />
                 </div>
-                <button type="submit" className="btn btn-primary">Submit</button>
+                <button type="submit" className="btn btn-primary">Register</button>
             </form>
+            <ToastContainer/>
         </div>
     )
 }

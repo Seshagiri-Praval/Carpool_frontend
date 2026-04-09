@@ -1,9 +1,10 @@
 import React, { useState } from "react"
-import type { IVehicleDetails, IBookRide } from "../Types/CarPool"
-import { RequiredSymbol } from "../Utilities/helper";
+import type { IVehicleDetails, IBookRide } from "../types/CarPool"
+import { RequiredSymbol } from "../utilities/helper";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { createContext } from "react";
+import { toast, ToastContainer } from "react-toastify";
 
 const RidesContext = createContext<IVehicleDetails[]>([])
 function initalData() {
@@ -32,23 +33,19 @@ export default function RideBooking() {
                     console.log(res.data);
                     if (res.status == 200 && res.data.length > 0) {
                         setRides(res.data)
-                        navigate('/ridesdetails',{state:res.data})
-                        
+                        navigate('/ridesdetails', { state: res.data })
                     }
-                    else {
-                        setRides([]);
-                    }
-
                 })
                 .catch(err => {
                     if (err.response) {
                         console.log(err.response)
+                        toast.info("No rides on this way. please wait for some time", { autoClose: 1500, position: "top-right" });
                     }
                 })
         }
-        catch (error) {
-            console.log(error)
-        }
+       catch(Error){
+        console.log(Error)
+       }
     }
 
     return (
@@ -64,6 +61,7 @@ export default function RideBooking() {
                 </div>
                 <button type="submit" className="btn btn-primary">Search Rides</button>
             </form>
+            <ToastContainer/>
         </div>
     )
 }
