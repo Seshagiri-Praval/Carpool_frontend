@@ -20,12 +20,12 @@ export default function Home() {
                             </p>
 
                             <div className="buttons">
-                                <button className="btn primary">
-                                    <NavLink to='/login' className="navlink">Login</NavLink>
-                                </button>
-                                <button className="btn secondary">
-                                    <NavLink to='/signup' className="navlink">Signup</NavLink>
-                                </button>
+                                {/* <button className="btn primary"> */}
+                                    {isLogin==false && <NavLink to='/login' className="navlink"><button className="btn btn-primary">Login</button></NavLink>}
+                                {/* </button> */}
+                                {/* <button className="btn secondary"> */}
+                                    <NavLink to='/signup' className="navlink"><button className="btn btn-primary">Signup</button></NavLink>
+                                {/* </button> */}
                             </div>
                         </div>
 
@@ -55,9 +55,6 @@ export default function Home() {
                             </div>
                         </div>
                     </section>
-                    <footer>
-                        <p>@2026 RideShare. All rights reserved.</p>
-                    </footer>
                 </div>
             </LoginContext.Provider>
         </>

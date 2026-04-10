@@ -4,6 +4,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { LoginContext } from "./Home";
 import { toast, ToastContainer } from "react-toastify";
+import { RequiredSymbol } from "../utilities/helper";
 export default function Login() {
     const [loginData, setLoginData] = useState<ILoginType>(initalData);
     const navigate = useNavigate();
@@ -49,8 +50,8 @@ export default function Login() {
         }
         catch (error) {
             console.log(error)
-            navigate("/login")
-            LoginState?.setIsLogin(false);
+             LoginState?.setIsLogin(true);
+            navigate("/login") 
         }
     }
 
@@ -58,11 +59,11 @@ export default function Login() {
         <div className="login-container">
             <form onSubmit={(event) => handleFormSubmit(event)}>
                 <div className="form-group mb-3">
-                    <label htmlFor="email">Enter Email address</label>
+                    <label htmlFor="email">Enter Email address{RequiredSymbol()}</label>
                     <input type="email" className="form-control" id="email" placeholder="Enter email" name="email" value={loginData.email} onChange={(event) => handleInputChange(event)} />
                 </div>
                 <div className="form-group mb-3">
-                    <label htmlFor="password">Enter Your Password</label>
+                    <label htmlFor="password">Enter Your Password{RequiredSymbol()}</label>
                     <input type="password" className="form-control" id="password" placeholder="Enter password" name="password" value={loginData.password} onChange={(event) => handleInputChange(event)} />
                 </div>
                 <button type="submit" className="btn btn-primary">Login</button>

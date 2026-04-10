@@ -1,9 +1,8 @@
 import "../Styles/Dashboard.css";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import { CgProfile } from "react-icons/cg";
-import { FaUserCircle } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
+import { toast, ToastContainer } from "react-toastify";
 export default function Dashboard() {
   const navigate = useNavigate();
 
@@ -15,11 +14,18 @@ export default function Dashboard() {
   }
   function handleHistory() {
     try{
-      axios.get("https://localhost:7050/getrides/sesh@gmail.com")
+      axios.get("https://localhost:7050/getrides/siva@gmail.com")
       .then(res=>{
         if(res.data){
           console.log(res.data,res.status,res.statusText);
           navigate("/myrides",{state:res.data});
+        }
+      })
+      .catch(error=>{
+        if(error.response && error.status==404)
+        {
+          console.log(error.response);
+          toast.error("No Booking yet. Start your jounrey",{autoClose:1500,position:"top-right"})
         }
       })
     }
@@ -37,7 +43,7 @@ export default function Dashboard() {
         <h1>RideShare</h1>
         <div className="d-flex gap-3 align-items-center">
           {/* <FaUserCircle size={30} color="white" className="mt-3" title="Profile" onClick={}/> */}
-          <NavLink to="/profile" className="mt-3 profile-link">Profile</NavLink>
+          <NavLink to="/profile" className="profile-link"><button className="btn btn-info">Profile</button></NavLink>
         <button className="btn  btn-danger " onClick={handleLogout}>Logout</button>
         </div>
       </nav>
@@ -62,6 +68,7 @@ export default function Dashboard() {
           <button className="btn primary" onClick={handleHistory}>Get My Rides</button>
         </div>
       </div>
+      <ToastContainer/>
     </div>
   );
 }

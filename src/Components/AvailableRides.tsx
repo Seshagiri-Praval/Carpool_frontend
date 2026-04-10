@@ -9,9 +9,9 @@ export function AvailableRides() {
     const [showCard, setShowCard] = useState<boolean>(false);
     const [selectedRide, setSelectedRide] = useState<any>(null)
     const data = useLocation();
-    const AllRides = data.state
+    const [allRides,setAllRides] =useState(data.state)
     // const[availableSeats,setAvailableSeats]=useState<number>(AllRides.availableSeats)
-    console.log(AllRides)
+    console.log(allRides)
     // console.log(availableSeats)
     function handleBooking(ride: any) {
         console.log(ride)
@@ -29,12 +29,13 @@ export function AvailableRides() {
                 <td>{ride.MOBILE_NUMBER}</td>
                 <td>{ride.NAME}</td>
                 <td>{ride.NUMBER}</td>
-                {/* <td>{ride.SEATSFILLED}</td> */}
+                <td>{ride.SEATSFILLED}</td>
                 <td><button onClick={() => handleBooking(ride)} className="btn btn-sm btn-primary m-0" style={{ pointerEvents:ride.SEATSFILLED==0?"none":"auto"}}>{ride.SEATSFILLED==0?"No More":"Book Now"}</button></td>
             </tr>
         ))
         return res;
     }
+    
     return (
         <div className="ride-details-container ">
             <table className="table table-success table-striped">
@@ -46,15 +47,15 @@ export function AvailableRides() {
                         <th scope="col">Mobile Number</th>
                         <th scope="col">Vehicle Number</th>
                         <th scope="col">Vehicle Name</th>
-                        {/* <th scope="col">Availble Seats</th> */}
+                        <th scope="col">Availble Seats</th>
                         <th scope="col">Status</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {renderTableData(AllRides)}
+                    {renderTableData(allRides)}
                 </tbody>
             </table>
-            {(showCard && selectedRide!=null) && <RideBookingCard setShowCard={setShowCard} selectedRide={selectedRide} setSelectedRide={setSelectedRide} />}
+            {(showCard && selectedRide!=null) && <RideBookingCard setShowCard={setShowCard} selectedRide={selectedRide} allRides={allRides} setAllRides={setAllRides}/>}
         </div>
     )
 }

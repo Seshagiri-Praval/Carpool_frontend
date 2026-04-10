@@ -2,7 +2,8 @@ import React, { useState } from "react"
 import type { IVehicleDetails } from "../types/CarPool"
 import axios from "axios"
 import { JWTSetUP } from "../utilities/interceptors"
-import type { data } from "react-router-dom"
+import { useNavigate, type data } from "react-router-dom"
+import { toast, ToastContainer } from "react-toastify"
 function initData() {
     return {
         name: "",
@@ -23,6 +24,7 @@ function requiredSymbol() {
 
 export function VehicleRegistration() {
     const [vehicleDetails, setVehicleDetails] = useState<IVehicleDetails>(initData);
+    const navigate=useNavigate();
     function handleInputChange(event: React.ChangeEvent<HTMLInputElement>) {
         setVehicleDetails({
             ...vehicleDetails,
@@ -37,20 +39,23 @@ export function VehicleRegistration() {
             axios.post("https://localhost:7050/registervehicle", vehicleDetails)
                 .then(res => {
                     console.log(res)
-                    if (res.data) {
+                    if (res.data && res.status==200) {
                         console.log(res.data, res.status, res.statusText);
+                        toast.success("Vehicle Registered Successfully.Happy Journey!!!",{autoClose:1500,position:"top-right"})
                     }
                 })
                 .catch(error =>
                     { 
                         if(error.response){
                             console.log(error.response.data,error.response.status,error.response.statusText)
+                            toast.error("Something went wrong. please try after some time",{autoClose:1500,position:"top-right"})
                         }
         })
         }
         catch (error) {
             console.log(error)
         }
+        setTimeout(()=>{navigate("/dashboard")},2000)
     }
     return (
         <div className="vehicle-registration-container">
@@ -85,6 +90,7 @@ export function VehicleRegistration() {
                 </div>
                 <button type="submit" className="btn btn-primary">Submit</button>
             </form>
+            <ToastContainer/>
         </div>
     )
 }
