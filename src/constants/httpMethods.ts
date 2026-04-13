@@ -14,17 +14,19 @@ export function GetData(url:string){
 }
 
 export function PostData(url:string,data:any){
+    var response;
     axios.post(url,data)
     .then(res=>{
-        if(res.data){
-            return res.data
+        if(res.status==200){
+            response=res.data
         }
     })
     .catch(error=>{
         if(error.response){
-            return error.response,error.status;
+            response={error:error.response,status:error.status}
         }
     })
+    return response;
 }
 
 export function PutData(url:string,data:any){

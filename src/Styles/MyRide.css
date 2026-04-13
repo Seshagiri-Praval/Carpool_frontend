@@ -1,9 +1,10 @@
-.ride-details,.logout-container{
+.ride-details,
+.logout-container {
   background: white;
-  width: 300px;
+  width: 350px;
   padding: 25px;
   border-radius: 15px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
   text-align: left;
   transition: 0.3s;
 

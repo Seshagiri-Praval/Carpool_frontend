@@ -1,74 +1,81 @@
 import "../Styles/Dashboard.css";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import { NavLink } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
+import { useContext } from "react";
+import { LoginContext } from "../App";
+import { CarpoolUrls, CarpoolRoutes } from "../constants/carpoolurls";
+
 export default function Dashboard() {
   const navigate = useNavigate();
+  const userData = useContext(LoginContext);
+  console.log(userData?.isLogin, userData?.user)
 
   function handleBooking() {
-    navigate("/ride")
+    navigate(CarpoolRoutes.ride)
   }
+
   function handleRegister() {
-    navigate("/registervehicle")
+    navigate(CarpoolRoutes.vehicleRegister)
   }
+
   function handleHistory() {
-    try{
-      axios.get("https://localhost:7050/getrides/siva@gmail.com")
-      .then(res=>{
-        if(res.data){
-          console.log(res.data,res.status,res.statusText);
-          navigate("/myrides",{state:res.data});
-        }
-      })
-      .catch(error=>{
-        if(error.response && error.status==404)
-        {
-          console.log(error.response);
-          toast.error("No Booking yet. Start your jounrey",{autoClose:1500,position:"top-right"})
-        }
-      })
+    try {
+      console.log(userData?.user);
+      axios.get(`https://localhost7050/getrides/${userData?.user}`)
+        .then(res => {
+          if (res.data) {
+            console.log(res.data, res.status, res.statusText);
+            navigate(CarpoolRoutes.myrides, { state: res.data });
+          }
+        })
+        .catch(error => {
+          if (error.response && error.status == 404) {
+            console.log(error.response);
+            toast.error("No Booking yet. Start your jounrey", { autoClose: 1500, position: "top-right" })
+          }
+        })
     }
-    catch(error){
+    catch (error) {
       console.log(error)
     }
   }
 
-  function handleLogout(){
+  function handleLogout() {
     navigate("/logout")
   }
+
   return (
     <div className="dashboard">
       <nav className="dash-nav">
         <h1>RideShare</h1>
         <div className="d-flex gap-3 align-items-center">
-          {/* <FaUserCircle size={30} color="white" className="mt-3" title="Profile" onClick={}/> */}
-          <NavLink to="/profile" className="profile-link"><button className="btn btn-info">Profile</button></NavLink>
-        <button className="btn  btn-danger " onClick={handleLogout}>Logout</button>
+          {/* <NavLink to="/profile" className="profile-link"><button className="btn btn-info">Profile</button></NavLink> */}
+          <button className="btn  btn-danger" onClick={handleLogout}>Logout</button>
         </div>
       </nav>
       <div className="welcome">
-        <h2>Welcome Back USER</h2>
+        <h2>Welcome Back {userData?.user?.split("@")[0]}</h2>
         <p>What would you like to do today?</p>
       </div>
       <div className="ride-container">
         <div className="booking-container">
           <h3>Book a Ride</h3>
           <p>Find available rides near you and travel easily.</p>
-          <button className="btn primary" onClick={handleBooking}>Book Now</button>
+          <button className="btn btn-outline-primary" onClick={handleBooking}>Book Now</button>
         </div>
         <div className="register-container">
           <h3>Register Vehicle</h3>
           <p>Add your vehicle and start earning by sharing rides.</p>
-          <button className="btn secondary" onClick={handleRegister}>Register</button>
+          <button className="btn btn-outline-primary" onClick={handleRegister}>Register</button>
         </div>
         <div className="ride-history-container">
-          <h3>Get Your Rides</h3>
+          <h3>Get My Rides</h3>
           <p>Explore your Past rides and know favourite place.</p>
-          <button className="btn primary" onClick={handleHistory}>Get My Rides</button>
+          <button className="btn btn-outline-primary" onClick={handleHistory}>Get My Rides</button>
         </div>
       </div>
-      <ToastContainer/>
+      <ToastContainer />
     </div>
   );
 }

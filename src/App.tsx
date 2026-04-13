@@ -13,47 +13,52 @@ import { AvailableRides } from './components/AvailableRides'
 import MyRides from './components/MyRides'
 import Logout from './components/Logout'
 import Profile from './components/Profile'
-import { Toast,ToastContainer } from 'react-bootstrap'
-function App() {
+import { Toast, ToastContainer } from 'react-bootstrap'
+import type { ILoginContext } from './types/CarPool'
+export const LoginContext = createContext<ILoginContext | null>(null);
+import { CarpoolRoutes } from './constants/carpoolurls'
+import { GetData,SetData } from './constants/LocalStorage'
 
+function App() {
+  const [isLogin, setIsLogin] = useState<boolean>(false)
+  const [user, setUser] = useState<string | undefined>(GetData("user")|| undefined);
   return (
-    <div>
-      <BrowserRouter>
-        <Routes>
-          <Route path='/' element={<Home />} />
-          <Route path='/login' element={
-            <Modals>
-              <Login />
-            </Modals>
-          } />
-          <Route path='/signup' element={
-            <Modals>
-              <Signup />
-            </Modals>} />
-          <Route path='/registervehicle' element={
-            <Modals>
-              <VehicleRegistration/>
-            </Modals>
-          }
+    <LoginContext.Provider value={{ isLogin, setIsLogin, user, setUser }}>
+      <div>
+        <BrowserRouter>
+          <Routes>
+            <Route path={CarpoolRoutes.home} element={<Home />} />
+            <Route path='/login' element={
+              <Modals>
+                <Login />
+              </Modals>
+            } />
+            <Route path={CarpoolRoutes.signup} element={
+              <Modals>
+                <Signup />
+              </Modals>} />
+            <Route path={CarpoolRoutes.vehicleRegister} element={
+              <Modals>
+                <VehicleRegistration />
+              </Modals>
+            }
             />
-          <Route path='/ride' element={
-            <Modals>
-              <RideBooking/>
-            </Modals>
-          }/>
-          <Route path='/dashboard' element={<Dashboard/>}/>
-          <Route path='/ridesdetails' element={<AvailableRides/>}/>
-          <Route path='/myrides' element={<MyRides/>}/>
-          <Route path='/logout' element={
-            // <Modals>
-            <Logout/>
-            // </Modals>
-            }/>
-          <Route path='/profile' element={<Profile/>}/>
-          <Route path='*' element={<Error />} />
-        </Routes>
-      </BrowserRouter>
-    </div>
+            <Route path={CarpoolRoutes.ride} element={
+              <Modals>
+                <RideBooking />
+              </Modals>
+            } />
+            <Route path={CarpoolRoutes.dashboard} element={<Dashboard />} />
+            <Route path={CarpoolRoutes.rideDetails} element={<AvailableRides />} />
+            <Route path={CarpoolRoutes.myrides} element={<MyRides />} />
+            <Route path={CarpoolRoutes.logout} element={<Logout />} />
+            <Route path='/profile' element={<Profile />} />
+            <Route path='*' element={<Error />} />
+          </Routes>
+        </BrowserRouter>
+      </div>
+      <ToastContainer />
+    </LoginContext.Provider>
   )
 }
 

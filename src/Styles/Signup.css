@@ -1,0 +1,50 @@
+.signup-container {
+    width: 100%;
+}
+
+.signup-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 18px 20px;
+}
+
+.signup-header h4 {
+    color: #0d6efd;
+}
+
+.signup-header p {
+    font-size: 0.8rem;
+}
+
+.custom-input {
+    border-radius: 8px;
+    padding: 8px 10px;
+    border: 1px solid #e2e6ea;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.custom-input:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 6px rgba(13, 110, 253, 0.25);
+}
+
+.form-label {
+    font-size: 0.85rem;
+    margin-bottom: 3px;
+}
+
+.signup-btn {
+    background: linear-gradient(135deg, #0d6efd, #3da5ff);
+    border: none;
+    border-radius: 8px;
+    padding: 9px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: 0.3s ease;
+}
+
+.signup-btn:hover {
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.35);
+    transform: translateY(-1px);
+}

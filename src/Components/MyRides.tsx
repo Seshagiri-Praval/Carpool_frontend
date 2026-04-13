@@ -4,7 +4,7 @@ export default function MyRides() {
     const data = useLocation();
     console.log(data);
     const myrides = data.state;
-    
+
     function renderRideDetails(myrides: any) {
         return myrides.map((ride: any, index: number) => (
             <div key={index + 1} className="ride-details m-2 pl-2">
@@ -15,8 +15,9 @@ export default function MyRides() {
             </div>
         ))
     }
+
     return (
-        <div className="myrides-container d-flex flex-row m-3">
+        <div className="myrides-container d-flex flex-row m-3 flex-wrap">
             {renderRideDetails(myrides)}
         </div>
     )

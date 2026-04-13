@@ -4,7 +4,6 @@ body {
   background: #f5f7fa;
 }
 
-/* Navbar */
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -27,7 +26,6 @@ body {
   cursor: pointer;
 }
 
-/* Hero */
 .hero {
   display: flex;
   justify-content: space-around;
@@ -55,7 +53,6 @@ body {
   width: 350px;
 }
 
-/* Buttons */
 .buttons {
   margin-top: 20px;
 }
@@ -79,7 +76,6 @@ body {
   color: white;
 }
 
-/* Features */
 .features {
   padding: 60px 40px;
   text-align: center;
@@ -101,7 +97,6 @@ body {
   box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
 
-/* Footer */
 footer {
   text-align: center;
   padding: 20px;

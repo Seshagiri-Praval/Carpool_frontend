@@ -2,13 +2,21 @@ import { useContext, useState } from "react"
 import { type ILoginType } from "../types/CarPool";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { LoginContext } from "./Home";
+import { LoginContext } from "../App";
 import { toast, ToastContainer } from "react-toastify";
 import { RequiredSymbol } from "../utilities/helper";
+import { type ILoginError } from "../types/CarPool";
+import { FormFieldValidation } from "../utilities/FormValidations";
+import { CarpoolUrls } from "../constants/carpoolurls";
+import "../styles/Login.css"
+import { SetData } from "../constants/LocalStorage";
+
 export default function Login() {
     const [loginData, setLoginData] = useState<ILoginType>(initalData);
     const navigate = useNavigate();
-    const LoginState=useContext(LoginContext)
+    const LoginState = useContext(LoginContext)
+    console.log(LoginState?.isLogin, LoginState?.user)
+    const [LoginError, setLoginError] = useState<ILoginError>({ email: false, password: false })
 
     function initalData() {
         return {
@@ -16,59 +24,126 @@ export default function Login() {
             password: ""
         }
     }
+
     function handleInputChange(event: React.ChangeEvent<HTMLInputElement>) {
         setLoginData({
             ...loginData,
             [event.target.name]: event.target.value
         })
+        setLoginError((prev) => ({
+            ...prev,
+            [event.target.name]: event.target.value == "" ? false : FormFieldValidation(event.target.value, event.target.name)
+        }))
     }
 
     function handleFormSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
+        for (let key in loginData) {
+            if (loginData[key as keyof ILoginType] == "" || FormFieldValidation(loginData[key as keyof ILoginType], key) == true) {
+                toast.error("please enter valid details for continuation", { autoClose: 1500, position: "top-right" });
+                setLoginError((prev) => ({
+                    ...prev,
+                    [key]: true
+                }))
+                return;
+            }
+        }
         try {
-            axios.post("https://localhost:7050/login", loginData)
+            axios.post(CarpoolUrls.login, loginData)
                 .then(res => {
-                    if(res.status==200)
-                    {
+                    if (res.status == 200) {
                         console.log(res.data)
-                        toast.success("Loggined successfully",{autoClose:1000,position:"top-right"});
-                        setTimeout(() => {
-                             navigate("/dashboard")
-                        }, 2000);
-                       
+                        console.log(res.data.user)
+                        LoginState?.setUser(res.data.user);
+                        SetData("user",res.data.user);
+                        console.log(LoginState?.user)
                         LoginState?.setIsLogin(true);
+                        toast.success("Loggined successfully", { autoClose: 1000, position: "top-right" });
+                        setTimeout(() => {
+                            navigate("/dashboard")
+                        }, 2000);
                     }
                 })
                 .catch(err => {
-                    if(err.response)
-                    {
-                        toast.error("Details Incorrect",{autoClose:2500,position:"top-right"});
-                         console.log('Backend Error Data:', err.response.data);
+                    if (err.response) {
+                        toast.error("Details Incorrect", { autoClose: 2500, position: "top-right" });
+                        console.log('Backend Error Data:', err.response.data);
                         console.log('Status Code:', err.response.status);
                     }
                 })
         }
         catch (error) {
             console.log(error)
-             LoginState?.setIsLogin(true);
-            navigate("/login") 
+            LoginState?.setIsLogin(true);
+            navigate("/login")
         }
+
+
+        // try{
+        //         const res=PostData(CarpoolUrls.login,loginData);
+        //         console.log(res);
+        // }
+        // catch(err){
+        //     console.log(err);
+        //     LoginState?.setIsLogin(true);
+        //     navigate(CarpoolRoutes.login);
+        // }
     }
 
     return (
-        <div className="login-container">
-            <form onSubmit={(event) => handleFormSubmit(event)}>
-                <div className="form-group mb-3">
-                    <label htmlFor="email">Enter Email address{RequiredSymbol()}</label>
-                    <input type="email" className="form-control" id="email" placeholder="Enter email" name="email" value={loginData.email} onChange={(event) => handleInputChange(event)} />
+        <div className="login-wrapper d-flex">
+            <div className="login-visual d-none d-md-flex flex-column justify-content-center align-items-center">
+                <div className="overlay"></div>
+                <div className="content text-center text-white">
+                    <h2 className="fw-bold mb-3">Welcome Back</h2>
+                    <p className="px-4">
+                        Share rides, save fuel, and travel smarter with our carpool community.
+                    </p>
                 </div>
-                <div className="form-group mb-3">
-                    <label htmlFor="password">Enter Your Password{RequiredSymbol()}</label>
-                    <input type="password" className="form-control" id="password" placeholder="Enter password" name="password" value={loginData.password} onChange={(event) => handleInputChange(event)} />
+            </div>
+            <div className="login-form-container d-flex justify-content-center align-items-center">
+                <div className="login-card shadow-lg p-4 rounded-4">
+                    <h3 className="text-center mb-4 fw-semibold">Login to Continue</h3>
+                    <form onSubmit={(event) => handleFormSubmit(event)}>
+                        <div className="form-group mb-3">
+                            <label htmlFor="email" className="form-label fw-medium">
+                                Email Address {RequiredSymbol()}
+                            </label>
+                            <input
+                                type="email"
+                                className="form-control custom-input"
+                                id="email"
+                                placeholder="you@example.com"
+                                name="email"
+                                value={loginData.email}
+                                onChange={(event) => handleInputChange(event)}
+                            />
+                            {LoginError.email == true ? <span className="text-danger">Please Enter valid email</span> : <span className="text-success invisible" >No error</span>}
+                        </div>
+
+                        <div className="form-group mb-4">
+                            <label htmlFor="password" className="form-label fw-medium">
+                                Password {RequiredSymbol()}
+                            </label>
+                            <input
+                                type="password"
+                                className="form-control custom-input"
+                                id="password"
+                                placeholder="••••••••"
+                                name="password"
+                                value={loginData.password}
+                                onChange={(event) => handleInputChange(event)}
+                            />
+                            {LoginError.password == true ? <span className="text-danger">Please Enter valid password</span> : <span className="text-success invisible" >password accepted</span>}
+                        </div>
+                        <button type="submit" className="btn login-btn w-100">
+                            Login
+                        </button>
+                    </form>
                 </div>
-                <button type="submit" className="btn btn-primary">Login</button>
-            </form>
-            <ToastContainer/>
+            </div>
+            <ToastContainer />
         </div>
+
     )
 }

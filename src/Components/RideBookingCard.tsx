@@ -1,15 +1,15 @@
-import { Modal } from "react-bootstrap"
 import axios from "axios";
-import { Prev } from "react-bootstrap/esm/PageItem";
-import { type IVehicleDetails } from "../types/CarPool";
 import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
+import { CarpoolUrls } from "../constants/carpoolurls";
 
 export default function RideBookingCard({ setShowCard, selectedRide, allRides, setAllRides }: any) {
     const navigate = useNavigate();
+
     function CloseModal() {
         setShowCard(false)
     }
+
     function handleBooking(event: React.MouseEvent<HTMLButtonElement>) {
         const type = event.currentTarget.name
         if (type == "confirm") {
@@ -27,24 +27,24 @@ export default function RideBookingCard({ setShowCard, selectedRide, allRides, s
             console.log(res);
             console.log(selectedRide)
             try {
-                axios.post("https://localhost:7050/confirmride", selectedRide)
+                axios.post(CarpoolUrls.confirmRide, selectedRide)
                     .then(response => {
                         if (response.data && response.status == 200) {
                             console.log(response.data, response.status, response.statusText);
-                            axios.put("https://localhost:7050/updateseats",selectedRide)
-                            .then(res=>{
-                                if(res.status==200){
-                                    toast.success("Ride confirmed Successfully. Happy Journey!!!", { autoClose: 1500, position: "top-right" });
-                                     setTimeout(() => { navigate("/dashboard") }, 2000)
-                                }
-                            })
-                            .catch(err=>{
-                                if(err.response && err.status==500){
-                                    toast.error("Something went wrong. Book again after some time",{autoClose:1500,position:"top-right"});
-                                    setTimeout(()=>{navigate(-1)})
-                                }
-                            })
-                           
+                            axios.put(CarpoolUrls.updateSeats, selectedRide)
+                                .then(res => {
+                                    if (res.status == 200) {
+                                        toast.success("Ride confirmed Successfully. Happy Journey!!!", { autoClose: 1500, position: "top-right" });
+                                        setTimeout(() => { navigate("/dashboard") }, 2000)
+                                    }
+                                })
+                                .catch(err => {
+                                    if (err.response && err.status == 500) {
+                                        toast.error("Something went wrong. Book again after some time", { autoClose: 1500, position: "top-right" });
+                                        setTimeout(() => { navigate(-1) }, 2000)
+                                    }
+                                })
+
                         }
                     })
                     .catch(error => {
@@ -60,7 +60,9 @@ export default function RideBookingCard({ setShowCard, selectedRide, allRides, s
                 return error;
             }
         }
-        setShowCard(false)
+        setTimeout(() => {
+            setShowCard(false)
+        }, 2000);
     }
 
 
@@ -94,7 +96,7 @@ export default function RideBookingCard({ setShowCard, selectedRide, allRides, s
                     </div>
                 </div>
             </div>
-        <ToastContainer/>
+            <ToastContainer />
         </div>
     )
 }

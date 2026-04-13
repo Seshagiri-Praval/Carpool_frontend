@@ -1,18 +1,14 @@
 import { useLocation } from "react-router-dom"
 import { type IVehicleDetails } from "../types/CarPool";
 import RideBookingCard from "./RideBookingCard";
-import { useEffect, useState } from "react";
-
-
+import { useState } from "react";
 
 export function AvailableRides() {
     const [showCard, setShowCard] = useState<boolean>(false);
     const [selectedRide, setSelectedRide] = useState<any>(null)
     const data = useLocation();
-    const [allRides,setAllRides] =useState(data.state)
-    // const[availableSeats,setAvailableSeats]=useState<number>(AllRides.availableSeats)
-    console.log(allRides)
-    // console.log(availableSeats)
+    const [allRides, setAllRides] = useState(data.state)
+
     function handleBooking(ride: any) {
         console.log(ride)
         setSelectedRide(ride);
@@ -30,12 +26,12 @@ export function AvailableRides() {
                 <td>{ride.NAME}</td>
                 <td>{ride.NUMBER}</td>
                 <td>{ride.SEATSFILLED}</td>
-                <td><button onClick={() => handleBooking(ride)} className="btn btn-sm btn-primary m-0" style={{ pointerEvents:ride.SEATSFILLED==0?"none":"auto"}}>{ride.SEATSFILLED==0?"No More":"Book Now"}</button></td>
+                <td><button onClick={() => handleBooking(ride)} className="btn btn-sm btn-primary m-0" style={{ pointerEvents: ride.SEATSFILLED == 0 ? "none" : "auto" }}>{ride.SEATSFILLED == 0 ? "No More" : "Book Now"}</button></td>
             </tr>
         ))
         return res;
     }
-    
+
     return (
         <div className="ride-details-container ">
             <table className="table table-success table-striped">
@@ -55,7 +51,7 @@ export function AvailableRides() {
                     {renderTableData(allRides)}
                 </tbody>
             </table>
-            {(showCard && selectedRide!=null) && <RideBookingCard setShowCard={setShowCard} selectedRide={selectedRide} allRides={allRides} setAllRides={setAllRides}/>}
+            {(showCard && selectedRide != null) && <RideBookingCard setShowCard={setShowCard} selectedRide={selectedRide} allRides={allRides} setAllRides={setAllRides} />}
         </div>
     )
 }
