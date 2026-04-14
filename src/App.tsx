@@ -18,6 +18,9 @@ import type { ILoginContext } from './types/CarPool'
 export const LoginContext = createContext<ILoginContext | null>(null);
 import { CarpoolRoutes } from './constants/carpoolurls'
 import { GetData,SetData } from './constants/LocalStorage'
+import Maps from './components/Maps'
+import LeafletMap from './components/LeafletMap'
+
 
 function App() {
   const [isLogin, setIsLogin] = useState<boolean>(false)
@@ -53,6 +56,8 @@ function App() {
             <Route path={CarpoolRoutes.myrides} element={<MyRides />} />
             <Route path={CarpoolRoutes.logout} element={<Logout />} />
             <Route path='/profile' element={<Profile />} />
+            <Route path='/maps' element={<Maps/>}/>
+            <Route path='/leafletmap' element={<LeafletMap/>}/>
             <Route path='*' element={<Error />} />
           </Routes>
         </BrowserRouter>

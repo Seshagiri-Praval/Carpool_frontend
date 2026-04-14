@@ -1,0 +1,11 @@
+.boardind-dropping-container{
+    position: absolute;
+    z-index: 1500 !important;
+}
+
+.map-input-container{
+    display: flex;
+    justify-content: center;
+    /* position: fixed;
+    left: 50%; */
+}

@@ -13,6 +13,7 @@ export default function Dashboard() {
 
   function handleBooking() {
     navigate(CarpoolRoutes.ride)
+    // navigate("/maps")
   }
 
   function handleRegister() {
@@ -22,7 +23,7 @@ export default function Dashboard() {
   function handleHistory() {
     try {
       console.log(userData?.user);
-      axios.get(`https://localhost7050/getrides/${userData?.user}`)
+      axios.get(`https://localhost:7050/getrides/${userData?.user}`)
         .then(res => {
           if (res.data) {
             console.log(res.data, res.status, res.statusText);
@@ -37,12 +38,13 @@ export default function Dashboard() {
         })
     }
     catch (error) {
+     toast.error("No Booking yet. Start your jounrey", { autoClose: 1500, position: "top-right" })
       console.log(error)
     }
   }
 
   function handleLogout() {
-    navigate("/logout")
+    navigate(CarpoolRoutes.logout)
   }
 
   return (

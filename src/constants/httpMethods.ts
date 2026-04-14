@@ -13,9 +13,9 @@ export function GetData(url:string){
     })
 }
 
-export function PostData(url:string,data:any){
+export async function PostData(url:string,data:any){
     var response;
-    axios.post(url,data)
+    await axios.post(url,data)
     .then(res=>{
         if(res.status==200){
             response=res.data

@@ -2,17 +2,20 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import { CarpoolUrls } from "../constants/carpoolurls";
+import { useState } from "react";
 
 export default function RideBookingCard({ setShowCard, selectedRide, allRides, setAllRides }: any) {
     const navigate = useNavigate();
-
+     const [seatsBooked,setSeatsBooked]=useState<number>(0);
+     
     function CloseModal() {
         setShowCard(false)
     }
 
+    
     function handleBooking(event: React.MouseEvent<HTMLButtonElement>) {
         const type = event.currentTarget.name
-        if (type == "confirm") {
+        if (type == "confirm" && seatsBooked>0) {
             console.log("ride confirmed");
             const res = allRides.map((ride: any) => {
                 if (ride.EMAIL == selectedRide.EMAIL) {
@@ -31,7 +34,7 @@ export default function RideBookingCard({ setShowCard, selectedRide, allRides, s
                     .then(response => {
                         if (response.data && response.status == 200) {
                             console.log(response.data, response.status, response.statusText);
-                            axios.put(CarpoolUrls.updateSeats, selectedRide)
+                            axios.put(CarpoolUrls.updateSeats+`/${seatsBooked-1}`, selectedRide)
                                 .then(res => {
                                     if (res.status == 200) {
                                         toast.success("Ride confirmed Successfully. Happy Journey!!!", { autoClose: 1500, position: "top-right" });
@@ -60,15 +63,28 @@ export default function RideBookingCard({ setShowCard, selectedRide, allRides, s
                 return error;
             }
         }
-        setTimeout(() => {
-            setShowCard(false)
-        }, 2000);
+        else{
+            toast.error("Please choose valid number of seats!!!",{autoClose:1000,position:"top-right"})
+        }
+       
     }
 
+    function decreseSeatsBooked(){
+        if(seatsBooked>1)
+        {
+        setSeatsBooked(seatsBooked-1);
+        }
+    }
+
+    function increaseSeatsBooked(){ 
+        if(seatsBooked<selectedRide.SEATSFILLED)
+        setSeatsBooked(seatsBooked+1)
+       
+    }
 
     return (
         <div className="booking-card">
-            <div className="modal-backdrop fade show">
+            <div className="modal-backdrop fade show"></div>
                 <div className="modal show d-block">
                     <div className="justify-content-around modal-dialog modal-dialog-centered modal-md modal-lg  modal-xxl">
                         <div className="modal-content w-50">
@@ -80,10 +96,11 @@ export default function RideBookingCard({ setShowCard, selectedRide, allRides, s
                                 {selectedRide &&
                                     <div className="">
                                         <div className="text info">
-                                            <p>Driver Name:{selectedRide.FIRSTNAME + " " + selectedRide.LASTNAME}</p>
-                                            <p>Vehicle Name: {selectedRide.NAME}</p>
-                                            <p>Vehicle Number: {selectedRide.NUMBER}</p>
-                                            <p>Seats Left: {selectedRide.SEATSFILLED}</p>
+                                            <p><b>Driver Name:</b>{selectedRide.FIRSTNAME + " " + selectedRide.LASTNAME}</p>
+                                            <p><b>Vehicle Name:</b> {selectedRide.NAME}</p>
+                                            <p><b>Vehicle Number:</b> {selectedRide.NUMBER}</p>
+                                            <p><b>Seats Left:</b> {selectedRide.SEATSFILLED}</p>
+                                            <div><b>wanted Seats:</b> <button className="decrement-bokings" onClick={decreseSeatsBooked} style={{borderRadius:"80%", background:"red", color:"white",border:"none"}}>-</button> <b>{seatsBooked}</b> <button onClick={increaseSeatsBooked} className="incremenrt-bookings bg-success" style={{borderRadius:"80%", color:"white",border:"none"}}>+</button></div>
                                         </div>
                                         <div className="ride-booking-btn">
                                             <button className="btn btn-success" name="confirm" onClick={(event) => handleBooking(event)}>Confirm</button>
@@ -95,7 +112,7 @@ export default function RideBookingCard({ setShowCard, selectedRide, allRides, s
                         </div>
                     </div>
                 </div>
-            </div>
+            
             <ToastContainer />
         </div>
     )

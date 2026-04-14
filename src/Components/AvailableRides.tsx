@@ -2,6 +2,7 @@ import { useLocation } from "react-router-dom"
 import { type IVehicleDetails } from "../types/CarPool";
 import RideBookingCard from "./RideBookingCard";
 import { useState } from "react";
+import { Button } from "react-bootstrap";
 
 export function AvailableRides() {
     const [showCard, setShowCard] = useState<boolean>(false);
@@ -33,11 +34,12 @@ export function AvailableRides() {
     }
 
     return (
-        <div className="ride-details-container ">
-            <table className="table table-success table-striped">
+        <div className="ride-details-container p-3">
+            <table className="table table-success table-striped caption-top">
+                 <caption className="text-center"><b>Available Rides on the way....</b></caption>
                 <thead>
                     <tr>
-                        <th scope="col">sno</th>
+                        <th scope="col">SNO</th>
                         <th scope="col">FirstName</th>
                         <th scope="col">LastName</th>
                         <th scope="col">Mobile Number</th>

@@ -7,9 +7,10 @@ import { toast, ToastContainer } from "react-toastify";
 import { RequiredSymbol } from "../utilities/helper";
 import { type ILoginError } from "../types/CarPool";
 import { FormFieldValidation } from "../utilities/FormValidations";
-import { CarpoolUrls } from "../constants/carpoolurls";
+import { CarpoolRoutes, CarpoolUrls } from "../constants/carpoolurls";
 import "../styles/Login.css"
 import { SetData } from "../constants/LocalStorage";
+import { PostData } from "../constants/httpMethods";
 
 export default function Login() {
     const [loginData, setLoginData] = useState<ILoginType>(initalData);
@@ -58,15 +59,16 @@ export default function Login() {
                         SetData("user",res.data.user);
                         console.log(LoginState?.user)
                         LoginState?.setIsLogin(true);
-                        toast.success("Loggined successfully", { autoClose: 1000, position: "top-right" });
                         setTimeout(() => {
                             navigate("/dashboard")
-                        }, 2000);
+                        }, 1500);
+                        toast.success("Loggined successfully", { autoClose: 1000, position: "top-right" });
+
                     }
                 })
                 .catch(err => {
                     if (err.response) {
-                        toast.error("Details Incorrect", { autoClose: 2500, position: "top-right" });
+                        toast.error("Details Incorrect", { autoClose: 2000, position: "top-right" });
                         console.log('Backend Error Data:', err.response.data);
                         console.log('Status Code:', err.response.status);
                     }
@@ -75,19 +77,20 @@ export default function Login() {
         catch (error) {
             console.log(error)
             LoginState?.setIsLogin(true);
-            navigate("/login")
+            navigate(CarpoolRoutes.login)
         }
 
 
-        // try{
-        //         const res=PostData(CarpoolUrls.login,loginData);
-        //         console.log(res);
-        // }
-        // catch(err){
-        //     console.log(err);
-        //     LoginState?.setIsLogin(true);
-        //     navigate(CarpoolRoutes.login);
-        // }
+    //    try{
+    //     PostData(CarpoolUrls.login,loginData)
+    //     .then(res=>{
+    //       console.log(res)
+    //     })
+    //     .then(re)
+    //    }
+    //    catch(err){
+    //     console.log(err)
+    //    }
     }
 
     return (
@@ -129,14 +132,14 @@ export default function Login() {
                                 type="password"
                                 className="form-control custom-input"
                                 id="password"
-                                placeholder="••••••••"
+                                placeholder="Enter your password"
                                 name="password"
                                 value={loginData.password}
                                 onChange={(event) => handleInputChange(event)}
                             />
                             {LoginError.password == true ? <span className="text-danger">Please Enter valid password</span> : <span className="text-success invisible" >password accepted</span>}
                         </div>
-                        <button type="submit" className="btn login-btn w-100">
+                        <button type="submit" className="btn login-btn w-100 text-white">
                             Login
                         </button>
                     </form>

@@ -7,11 +7,11 @@ export default function MyRides() {
 
     function renderRideDetails(myrides: any) {
         return myrides.map((ride: any, index: number) => (
-            <div key={index + 1} className="ride-details m-2 pl-2">
-                <p>Boarding Place: {ride.BOARDING_PLACE}</p>
-                <p>Dropping Place: {ride.DROPPING_PLACE}</p>
-                <p>Drive Name: {ride.DRIVER_FIRSTNAME + " " + ride.DRIVER_LASTNAME}</p>
-                <p>Ride Date: {ride.RIDE_DATE}</p>
+            <div key={index + 1} className="ride-details m-2 pl-2 card">
+                <p><b>Drive Name:</b> {ride.DRIVER_FIRSTNAME + " " + ride.DRIVER_LASTNAME}</p>
+                <p><b>Boarding Place:</b> {ride.BOARDING_PLACE}</p>
+                <p><b>Dropping Place:</b> {ride.DROPPING_PLACE}</p>
+                <p><b>Ride Date:</b> {ride.RIDE_DATE}</p>
             </div>
         ))
     }

@@ -108,7 +108,7 @@ export function Signup() {
                                 name="firstName"
                                 onChange={(event) => handleInputChange(event)}
                                 value={userDetails.firstName}
-                                placeholder="John"
+                                placeholder="Enter your firstname"
                             />
                             {signupError.firstName ? <span className="text-danger">Enter valid First Name</span> : <span className="text-success invisible">First Name Accepted</span>}
                         </div>
@@ -124,7 +124,7 @@ export function Signup() {
                                 name="lastName"
                                 onChange={(event) => handleInputChange(event)}
                                 value={userDetails.lastName}
-                                placeholder="Doe"
+                                placeholder="Enter your Lastname"
                             />
                             {signupError.lastName ? <span className="text-danger">Enter valid Last Name</span> : <span className="text-success invisible">Last Name Accepted</span>}
 
@@ -143,7 +143,7 @@ export function Signup() {
                                 name="email"
                                 onChange={(event) => handleInputChange(event)}
                                 value={userDetails.email}
-                                placeholder="you@example.com"
+                                placeholder="Enter your email"
                             />
                             {signupError.email ? <span className="text-danger">Enter valid email</span> : <span className="text-success invisible">Email Accepted</span>}
 
@@ -162,7 +162,7 @@ export function Signup() {
                                 name="mobile_number"
                                 onChange={(event) => handleInputChange(event)}
                                 value={userDetails.mobile_number}
-                                placeholder="9876543210"
+                                placeholder="Enter your mobile number"
                             />
                             {signupError.mobile_number ? <span className="text-danger">Enter valid Mobile Number</span> : <span className="text-success invisible">Mobile Number Accepted</span>}
                         </div>
@@ -179,7 +179,7 @@ export function Signup() {
                             name="password"
                             onChange={(event) => handleInputChange(event)}
                             value={userDetails.password}
-                            placeholder="••••••••"
+                            placeholder="Enter your password"
                         />
                         {signupError.password ? <span className="text-danger">Enter valid password</span> : <span className="text-success invisible">Password Accepted</span>}
                     </div>

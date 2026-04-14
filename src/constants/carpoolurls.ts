@@ -6,7 +6,7 @@ export const CarpoolUrls={
     updateSeats:"https://localhost:7050/updateseats",
     register:"https://localhost:7050/register",
     vehicleRegistration:"https://localhost:7050/registervehicle",
-    myRides:"https://localhost7050/getrides"
+    myRides:"https://localhost:7050/getrides"
 }
 
 export const CarpoolRoutes={
